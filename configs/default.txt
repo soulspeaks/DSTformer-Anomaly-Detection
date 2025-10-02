@@ -1,0 +1,41 @@
+# Data Configuration
+data:
+  dataset: "NTU_RGBD"
+  data_path: "./data/raw/NTU_RGBD"
+  normal_actions: ["walking", "sitting", "standing", "drinking", "reading"]
+  anomalous_actions: ["falling", "jumping", "punching", "lying down"]
+  seq_len: 64
+  overlap: 0.5
+  joint_dim: 3
+  num_joints: 25
+
+# DSTformer Refinement
+refinement:
+  use_refinement: true
+  dstformer_weights: "./checkpoints/dstformer_pretrained.pth"
+  fine_tune: false
+  hidden_dim: 512
+  num_heads: 8
+  num_layers: 4
+
+# Autoencoder Architecture
+model:
+  type: "PredictiveMemoryAE"
+  hidden_dim: 512
+  num_layers: 4
+  num_heads: 8
+  num_memories: 200
+  future_steps: 10
+  dropout: 0.1
+
+# Training
+training:
+  batch_size: 32
+  epochs: 100
+  learning_rate: 1e-4
+  weight_decay: 1e-5
+  loss_weights:
+    reconstruction: 0.4
+    prediction: 0.4
+    memory: 0.1
+    temporal: 0.1
